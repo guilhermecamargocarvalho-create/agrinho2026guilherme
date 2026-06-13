@@ -1,0 +1,287 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Solo Vivo - Colheita Sustentável</title>
+    <style>
+        /* --- CONFIGURAÇÕES GERAIS E PALETA DE CORES --- */
+        :root {
+            --primary-color: #2c6e49; /* Verde folha escuro */
+            --secondary-color: #4c9a2a; /* Verde vivo */
+            --accent-color: #a3704c; /* Tom de terra */
+            --text-dark: #2b2d42;
+            --bg-light: #f9fbf7;
+            --white: #ffffff;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            background-color: var(--bg-light);
+            color: var(--text-dark);
+            line-height: 1.6;
+        }
+
+        /* --- MENU DE NAVEGAÇÃO --- */
+        header {
+            background-color: var(--white);
+            box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+            position: fixed;
+            width: 100%;
+            top: 0;
+            z-index: 1000;
+        }
+
+        .nav-container {
+            max-width: 1100px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 1rem 2rem;
+        }
+
+        .logo {
+            font-size: 1.5rem;
+            font-weight: bold;
+            color: var(--primary-color);
+        }
+
+        .nav-links {
+            display: flex;
+            list-style: none;
+            gap: 2rem;
+        }
+
+        .nav-links a {
+            text-decoration: none;
+            color: var(--text-dark);
+            font-weight: 500;
+            transition: color 0.3s;
+        }
+
+        .nav-links a:hover {
+            color: var(--secondary-color);
+        }
+
+        /* --- HERO SECTION (INTRODUÇÃO) --- */
+        .hero {
+            padding: 8rem 2rem 4rem;
+            background: linear-gradient(135deg, #e8f5e9 0%, #f3f8f2 100%);
+            text-align: center;
+        }
+
+        .hero-content {
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        .hero h1 {
+            font-size: 2.8rem;
+            color: var(--primary-color);
+            margin-bottom: 1.5rem;
+        }
+
+        .hero p {
+            font-size: 1.2rem;
+            color: var(--text-dark);
+            margin-bottom: 2rem;
+        }
+
+        .btn {
+            background-color: var(--primary-color);
+            color: var(--white);
+            padding: 0.8rem 2rem;
+            border: none;
+            border-radius: 30px;
+            font-size: 1rem;
+            cursor: pointer;
+            transition: background 0.3s, transform 0.2s;
+        }
+
+        .btn:hover {
+            background-color: var(--secondary-color);
+            transform: translateY(-2px);
+        }
+
+        /* --- SEÇÃO: PILARES (CARDS) --- */
+        .section {
+            padding: 5rem 2rem;
+            max-width: 1100px;
+            margin: 0 auto;
+        }
+
+        .section-title {
+            text-align: center;
+            font-size: 2rem;
+            color: var(--primary-color);
+            margin-bottom: 3rem;
+            position: relative;
+        }
+
+        .section-title::after {
+            content: '';
+            display: block;
+            width: 50px;
+            height: 3px;
+            background-color: var(--accent-color);
+            margin: 0.5rem auto 0;
+        }
+
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 2rem;
+        }
+
+        .card {
+            background-color: var(--white);
+            padding: 2rem;
+            border-radius: 12px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.03);
+            border-top: 4px solid var(--secondary-color);
+            transition: transform 0.3s;
+        }
+
+        .card:hover {
+            transform: translateY(-5px);
+        }
+
+        .card h3 {
+            color: var(--primary-color);
+            margin-bottom: 1rem;
+        }
+
+        /* --- SEÇÃO: FUTURO --- */
+        .cta-section {
+            background-color: var(--primary-color);
+            color: var(--white);
+            text-align: center;
+            padding: 5rem 2rem;
+        }
+
+        .cta-content {
+            max-width: 700px;
+            margin: 0 auto;
+        }
+
+        .cta-content h2 {
+            font-size: 2.2rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .cta-content p {
+            margin-bottom: 2rem;
+            opacity: 0.9;
+        }
+
+        .btn-light {
+            background-color: var(--white);
+            color: var(--primary-color);
+            font-weight: bold;
+        }
+
+        .btn-light:hover {
+            background-color: #e8f5e9;
+            color: var(--primary-color);
+        }
+
+        /* --- RODAPÉ --- */
+        footer {
+            background-color: #1e3f2b;
+            color: #a2bdae;
+            text-align: center;
+            padding: 2rem;
+            font-size: 0.9rem;
+        }
+
+        /* --- RESPONSIVIDADE (MOBILE) --- */
+        @media (max-width: 768px) {
+            .nav-links {
+                display: none; /* Em um sistema completo, aqui entraria um menu sanduíche */
+            }
+            .hero h1 {
+                font-size: 2rem;
+            }
+            .section-title {
+                font-size: 1.6rem;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <nav class="nav-container">
+            <div class="logo">🌱 SoloVivo</div>
+            <ul class="nav-links">
+                <li><a href="#solo">O Solo</a></li>
+                <li><a href="#pilares">Pilares</a></li>
+                <li><a href="#futuro">O Futuro</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <section id="solo" class="hero">
+        <div class="hero-content">
+            <h1>O que é um Solo Saudável?</h1>
+            <p>O solo não é apenas "terra" ou poeira; ele é um <strong>ecossistema vivo</strong>. Um solo saudável possui um equilíbrio perfeito entre minerais, matéria orgânica, água, ar e bilhões de micro-organismos que trabalham 24 horas por dia para nutrir as plantas.</p>
+            <p>Quando bem cuidado, funciona como uma esponja: retém a água na medida certa, evita a erosão e garante que as plantas cresçam fortes, bonitas e resistentes a pragas.</p>
+            <button class="btn" onclick="scrollToSection('pilares')">Conheça as Práticas</button>
+        </div>
+    </section>
+
+    <section id="pilares" class="section">
+        <h2 class="section-title">Os Pilares da Colheita Sustentável</h2>
+        <div class="grid">
+            <div class="card">
+                <h3>Rotação de Culturas</h3>
+                <p>Mudar as espécies de plantas cultivadas a cada temporada. Isso evita o esgotamento de nutrientes e quebra o ciclo de pragas.</p>
+            </div>
+            <div class="card">
+                <h3>Adubação Orgânica</h3>
+                <p>Uso de compostagem e restos de plantas para devolver nutrientes ao solo de forma natural, sem químicos nocivos.</p>
+            </div>
+            <div class="card">
+                <h3>Plantio Direto</h3>
+                <p>Cultivar a nova plantação sobre os restos da anterior. Mantém a terra protegida do sol e das chuvas fortes.</p>
+            </div>
+            <div class="card">
+                <h3>Biodiversidade</h3>
+                <p>Manter plantas nativas por perto atrai polinizadores e predadores naturais, reduzindo o uso de defensivos.</p>
+            </div>
+        </div>
+    </section>
+
+    <section id="futuro" class="cta-section">
+        <div class="cta-content">
+            <h2>Por que isso importa para o futuro?</h2>
+            <p>Praticar a agricultura sustentável e cuidar do solo é uma das ferramentas mais poderosas que temos para combater as mudanças climáticas. Solos saudáveis têm uma supercapacidade de armazenar carbono, impedindo que gases poluentes fiquem na atmosfera.</p>
+            <button class="btn btn-light" onclick="mostrarMensagem()">Fazer a Minha Parte</button>
+        </div>
+    </section>
+
+    <footer>
+        <p>&copy; 2026 SoloVivo. Cultivando um amanhã mais verde e consciente.</p>
+    </footer>
+
+    <script>
+        // Função para rolagem suave ao clicar no botão da Hero section
+        function scrollToSection(id) {
+            const element = document.getElementById(id);
+            element.scrollIntoView({ behavior: 'smooth' });
+        }
+
+        // Função simples de interação no botão final
+        function mostrarMensagem() {
+            alert("Obrigado pelo interesse! Apoie produtores locais que utilizam práticas sustentáveis. 🌱");
+        }
+    </script>
+</body>
+</html>
